@@ -708,3 +708,7 @@ body{margin:0;background:#102025}
   #kpr .kp .ts-board b{font-size:12px}
   #kpr .kp .board-paper{padding:9px}
 }
+
+#kpr .kp .join p strong{display:block;font:800 44px/1.35 ui-monospace,monospace;letter-spacing:.13em;color:#d9ff61;margin-top:8px}
+.pad-retry:not([hidden]){position:fixed;inset:0;z-index:9999;background:#051a1bf5;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;font:600 20px/1.45 system-ui;padding:6vw}
+.pad-retry button{border:none;background:#d9ff61;color:#041817;font:inherit;border-radius:12px;padding:14px 28px}

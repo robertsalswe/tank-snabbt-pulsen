@@ -538,9 +538,7 @@ const NightIcons={
     return;
   }
   if(document.documentElement.hasAttribute('data-static')){
-    status.textContent='Öppna spelet på den här datorn och tryck på Spelledare. Låt båda fönstren vara öppna.';
-    join.querySelector('input').remove();
-    join.querySelector('button').remove();
+    sendMessage=window.PulseOnline.tablet(join,accept,disconnected);
     return;
   }
   let room,waiting=0,requesting=false;

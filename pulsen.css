@@ -359,3 +359,20 @@ body[data-theme]{--bg:#141c2c;--panel:#1b2638;--panel2:#243248;--text:#f7f4eb;--
   #pulsen .p-final-entrance h1,#pulsen .p-winner-grid{animation:p-pop .45s ease-out}
 }
 
+
+#pulsen .p-connect.p-online{width:min(720px,94vw);max-width:94vw;max-height:94dvh;padding:clamp(16px,3vw,32px);overflow:auto}
+#pulsen .p-online h2{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:0 0 20px}
+#pulsen .p-online footer{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+#pulsen .p-online footer button{font-size:19px;min-height:50px;padding:12px 23px}
+#pulsen .p-pair-code{display:grid;grid-template-columns: min(34%,220px) 1fr;gap:24px;align-items:center;text-align:left}
+#pulsen .p-pair-code p{margin:0 0 12px}
+#pulsen .p-pair-code strong{margin:0;line-height:1.1}
+#pulsen .p-qr canvas{display:block;width:100%;height:auto;border-radius:12px}
+#pulsen .p-online a{font-size:16px;color:var(--ink);text-underline-offset:4px}
+#pulsen .p-online small{font-size:15px;opacity:.8}
+@media(max-width:600px){
+  #pulsen .p-pair-code{grid-template-columns:1fr;text-align:center;gap:12px}
+  #pulsen .p-qr{width:min(48vw,190px);margin:auto}
+  #pulsen .p-online p{font-size:16px}
+  #pulsen .p-online strong{font-size:36px}
+}

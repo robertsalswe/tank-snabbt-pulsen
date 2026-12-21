@@ -163,7 +163,7 @@ const pulseWord=()=>art('<g transform="rotate(-5 500 280)"><g style="color:#0218
     return '<header class="p-head">'+logo+'<div>'+
       (screen==='board'?btn('confirm-final',tr('Till final','Go to final'),'p-plain'):'')+
       btn('host-view',tr('Spelledare','Host'),'p-plain')+
-      (screen==='lobby'&&location.protocol!=='file:'&&!document.documentElement.hasAttribute?.('data-static')?btn('pair-ipad',tr('Anslut iPad','Pair iPad'),'p-plain'):'')+
+      ((screen==='lobby'||window.PulseOnline)&&location.protocol!=='file:'?btn('pair-ipad',screen==='lobby'?tr('Anslut iPad','Pair iPad'):'iPad','p-plain'):'')+
       tool('sound-toggle',S.sfx?'sound':'mute',T(S.sfx?'soundOff':'soundOn'))+
       tool('fullscreen','full',T('fullScreen'))+(inGame?tool('pause','pause',T('pause')):'')+'</div></header>';
   }
@@ -474,6 +474,7 @@ const pulseWord=()=>art('<g transform="rotate(-5 500 280)"><g style="color:#0218
 // The TV owns the game. A local window works offline. A paired tablet uses
 // the same authenticated room endpoints as the regular edition of Tänk snabbt.
 window.pulseBridge=function(snapshot,receive){
+  const online=window.PulseOnline?.screen(snapshot,receive);
   const id=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
   const local=new URL('spelledare.html',location.href);
   local.hash='tv='+id;
@@ -491,6 +492,7 @@ window.pulseBridge=function(snapshot,receive){
     if(e.source===desk)read(e.data);
   });
   function publish(){
+    online?.publish();
     if(Date.now()-seen>5000)return;
     const message={tv:id,data:snapshot()};
     if(bc)bc.postMessage(message);
@@ -515,6 +517,7 @@ window.pulseBridge=function(snapshot,receive){
     setTimeout(poll,230);
   }
   async function pair(){
+    if(online)return online.pair();
     if(connecting)return;
     connecting=true;
     const dialog=document.createElement('dialog');
