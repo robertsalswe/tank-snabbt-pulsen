@@ -367,7 +367,9 @@ body[data-theme]{--bg:#141c2c;--panel:#1b2638;--panel2:#243248;--text:#f7f4eb;--
 #pulsen .p-pair-code{display:grid;grid-template-columns: min(34%,220px) 1fr;gap:24px;align-items:center;text-align:left}
 #pulsen .p-pair-code p{margin:0 0 12px}
 #pulsen .p-pair-code strong{margin:0;line-height:1.1}
-#pulsen .p-qr canvas{display:block;width:100%;height:auto;border-radius:12px}
+/* The QR renderer writes a fixed pixel size inline. Keep the high-resolution bitmap inside its column. */
+#pulsen .p-qr{min-width:0}
+#pulsen .p-qr canvas{display:block;width:100%!important;height:auto!important;border-radius:12px;image-rendering:pixelated}
 #pulsen .p-online a{font-size:16px;color:var(--ink);text-underline-offset:4px}
 #pulsen .p-online small{font-size:15px;opacity:.8}
 @media(max-width:600px){
